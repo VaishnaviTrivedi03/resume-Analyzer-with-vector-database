@@ -1,61 +1,60 @@
 # Intelligent Resume Analysis with Endee Vector Database
 
-This project implements an advanced resume analysis and ranking system. It leverages the **Endee Vector Database** for high-performance vector storage and similarity search, and **Google Gemini** for embedding generation and intelligent insights.
+This project implements an advanced resume analysis and ranking system using the **Endee Vector Database** for efficient vector operations. It demonstrates a practical AI/ML use case (Semantic Search and RAG) by generating embeddings, performing vector similarity search, and generating insights with Google Gemini.
 
 ## Features
 
-- **Endee Vector Database**: Uses Endee (via `pyenvector`) to store resume embeddings efficiently and perform fast similarity searches.
-- **AI-Powered Matching**: Generates semantic embeddings for resumes and job descriptions using Google Gemini.
-- **Intelligent Ranking**: Ranks candidates based on semantic similarity to the job description.
-- **Automated Insights**: Generates professional HR remarks and personalized improvement suggestions for candidates using Generative AI.
-- **Format Support**: Supports PDF, DOCX, and TXT resume formats.
+- **High-Performance Vector Search**: Leverages Endee (via REST API) for fast similarity matching of resumes against job descriptions.
+- **AI-Powered Embeddings**: Uses Google Gemini (`embedding-001`) to create semantic vectors.
+- **RAG Implementation**: Retrieves relevant resume content based on vector queries and augments the generation of HR remarks.
+- **Format Support**: Supports PDF, DOCX, and TXT files.
 
-## Why Endee?
+## Project Structure
 
-Endee is chosen for this project because of its:
-- **Speed**: High-performance vector search capabilities.
-- **Scalability**: Designed to handle large scale vector datasets.
-- **Simplicity**: Easy to integrate python client (`pyenvector`).
+- `projectresume.py`: Main script containing the logic for embedding generation, vector database interaction, and AI insight generation.
+- `requirements.txt`: Python dependencies.
+- `README.md`: Project documentation.
 
 ## Setup
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/your-username/Resume-Analysis-Endee.git
-   cd Resume-Analysis-Endee
-   ```
+### 1. Requirements
+- Python 3.8+
+- [Endee Vector Database](https://github.com/EndeeLabs/endee) (Running via Docker or built from source)
+- Google Gemini API Key
 
-2. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-3. **Set API Key**:
-   Open `projectresume.py` and set your `GENIUS_API_KEY` (Google Gemini API Key). 
-   *Recommended: Use environment variables.*
+### 3. Run Endee Vector Database
+You need a running instance of Endee. The easiest way is via Docker:
+```bash
+# Example command (adjust based on official Endee docs)
+docker run -d -p 8080:8080 endeelabs/endee
+```
+*Note: If you cannot run Endee locally, the script includes a `USE_MOCK_DB` flag to demonstrate the logic using an in-memory simulation.*
 
-4. **Update Paths**:
-   Update the `resume_dir` path in `projectresume.py` to point to your local folder containing resumes.
+### 4. Configuration
+Open `projectresume.py` and:
+- Set `GENIUS_API_KEY` to your Google API key.
+- Set `ENDEE_API_URL` to your Endee instance URL (default: `http://localhost:8080/api/v1`).
+- Set `USE_MOCK_DB = False` to connect to the real database.
 
 ## Usage
 
-Run the main script:
-```bash
-python projectresume.py
-```
+1. Place candidate resumes in a folder (e.g., `resumes/`).
+2. Update the `resume_dir` path in the script.
+3. Run the analysis:
+   ```bash
+   python projectresume.py
+   ```
 
-The script will:
-1. Load resumes from the specified directory.
-2. Generate embeddings for each resume.
-3. Index them in the Endee Vector Database.
-4. Compare them against the defined Job Description.
-5. Output ranked results, HR remarks, and improvement suggestions in the console (Markdown format).
+## Output
+The script will output:
+1. **Ranked Resumes Table**: Candidates sorted by relevance to the Job Description.
+2. **HR Remarks**: Professional analysis of each candidate's fit.
+3. **improvement Suggestions**: Actionable advice for candidates.
 
-## Requirements
-
-- Python 3.8+
-- Endee (`pyenvector`)
-- Google Generative AI (`google-generativeai`)
-- Pandas
-- PyPDF2
-- python-docx
+## Why Endee?
+Endee utilizes a specialized **Vector Graph Engine** to provide low latency and high scalability, making it ideal for real-time AI applications like recruitment filtering systems.

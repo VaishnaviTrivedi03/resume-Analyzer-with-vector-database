@@ -1,8 +1,5 @@
-pyenvector
+requests
 google-generativeai
 pandas
 python-docx
 PyPDF2
-shap
-scikit-learn
-flask
